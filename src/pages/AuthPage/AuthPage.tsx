@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, Divider, GoogleButton } from '@common';
 import { ROUTES } from '@utils/constants';
-import { useStore } from '@utils/contexts';
 import { useLogInWithGoogleMutation } from '@utils/firebase';
+import { useAppDispatch, setLoginStatus, setUser } from '../../redux';
 
 import { SignInForm } from './components/SignInForm/SignInForm';
 import { SignUpForm } from './components/SignUpForm/SignUpForm';
@@ -12,15 +12,24 @@ import { SignUpForm } from './components/SignUpForm/SignUpForm';
 import styles from './AuthPage.module.css';
 
 export const AuthPage = () => {
-  const { setStore } = useStore();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const [isSignUp, setIsSignUp] = React.useState(false);
 
   const { mutate: logInWithGoogleMutate } = useLogInWithGoogleMutation({
     options: {
-      onSuccess: () => {
-        setStore({ session: { isLoginIn: true } });
+      onSuccess: (data) => {
+        const user: User = {
+          uid: data.user.uid,
+          displayName: data.user.displayName || '',
+          email: data.user.email || '',
+          phoneNumber: null,
+          photoURL: data.user.photoURL,
+          pokemons: []
+        };
+        dispatch(setUser(user));
+        dispatch(setLoginStatus(true));
         navigate(ROUTES.POKEMONS);
       }
     }

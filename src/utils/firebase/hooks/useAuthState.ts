@@ -10,31 +10,13 @@ export const useAuthState = () => {
   const { isLoading, setIsLoading, isError, setError, error, setData, data } = usePromise<User>();
 
   React.useEffect(() => {
-    const listener = onAuthStateChanged(auth, async (user) => {
-      if (!user) return setIsLoading(false);
-      const q = query(collection(database, 'users'), where('uid', '==', user?.uid));
+    // Демо-режим: симулируем отсутствие пользователя
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 100);
 
-      const unsub = onSnapshot(
-        q,
-        (querySnapshot) => {
-          const data: User[] = [];
-          querySnapshot.forEach((doc) => {
-            data.push(doc.data() as User);
-          });
-
-          setData(data[0]);
-          setIsLoading(false);
-        },
-        (error) => setError(error.message)
-      );
-
-      return () => unsub();
-    });
-
-    return () => {
-      listener();
-    };
-  }, [auth]);
+    return () => clearTimeout(timer);
+  }, []);
 
   return { data, isLoading, isError, error };
 };

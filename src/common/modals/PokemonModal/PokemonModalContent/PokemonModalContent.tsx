@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, ModalProps, PokemonTypes, Spinner, Typography } from '@common';
 import { useRequestPokemonByIdQuery } from '@utils/api';
-import { useStore } from '@utils/contexts';
-import { useAuthState, useUpdateDocumentMutation } from '@utils/firebase';
+import { useAppSelector } from '../../../../redux';
+import { useUpdateDocumentMutation } from '@utils/firebase';
 
 import styles from './PokemonModalContent.module.css';
 
@@ -16,8 +16,7 @@ const MAX_USER_POKEMONS = 6;
 
 export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemonId, onClose }) => {
   const navigate = useNavigate();
-  const { session } = useStore();
-  const authState = useAuthState();
+  const { isLoginIn, user } = useAppSelector((state) => state.session);
   const requestPokemonByIdQuery = useRequestPokemonByIdQuery({ id: pokemonId });
   const updateDocumentMutation = useUpdateDocumentMutation({
     options: {
@@ -27,16 +26,15 @@ export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemo
     }
   });
 
-  if (requestPokemonByIdQuery.isLoading || !requestPokemonByIdQuery.data?.data || !authState.data)
+  if (requestPokemonByIdQuery.isLoading || !requestPokemonByIdQuery.data?.data || !user)
     return <Spinner />;
 
   const isShowAddButton =
-    session.isLoginIn &&
-    authState.data.pokemons.length < MAX_USER_POKEMONS &&
-    !authState.data.pokemons.some((pokemon) => pokemonId === pokemon.id);
+    isLoginIn &&
+    user.pokemons.length < MAX_USER_POKEMONS &&
+    !user.pokemons.some((pokemon) => pokemonId === pokemon.id);
 
   const { data: pokemon } = requestPokemonByIdQuery.data;
-  const user = authState.data;
 
   return (
     <div className={styles.pokemon_modal}>

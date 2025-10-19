@@ -4,7 +4,26 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
-const firebaseConfig = JSON.parse(import.meta.env.VITE_FIREBASE_CONFIG);
+// Временная конфигурация для демо
+const firebaseConfig = {
+  apiKey: "demo-api-key",
+  authDomain: "demo-project.firebaseapp.com",
+  projectId: "demo-project-id",
+  storageBucket: "demo-project.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456789:web:abcdef123456",
+  measurementId: "G-XXXXXXXXXX"
+};
+
+// Попытка загрузить конфигурацию из переменных окружения
+try {
+  if (import.meta.env.VITE_FIREBASE_CONFIG) {
+    const envConfig = JSON.parse(import.meta.env.VITE_FIREBASE_CONFIG);
+    Object.assign(firebaseConfig, envConfig);
+  }
+} catch (error) {
+  console.warn('Firebase config not found in environment variables, using demo config');
+}
 
 export const app = initializeApp(firebaseConfig);
 export const analytics = getAnalytics(app);

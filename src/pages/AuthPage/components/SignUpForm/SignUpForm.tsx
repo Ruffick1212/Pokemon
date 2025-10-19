@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, Input } from '@common';
 import { citySchema, emailSchema, nameSchema, passwordSchema, ROUTES } from '@utils/constants';
-import { useStore } from '@utils/contexts';
 import { useRegisterWithEmailAndPasswordMutation } from '@utils/firebase';
+import { useAppDispatch, setLoginStatus, setUser } from '../../../../redux';
 
 import styles from '../../AuthPage.module.css';
 
@@ -14,13 +14,22 @@ interface SignUpFormValues extends User {
 }
 
 export const SignUpForm: React.FC = () => {
-  const { setStore } = useStore();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { register, handleSubmit, formState, setError } = useForm<SignUpFormValues>();
   const registerWithEmailAndPasswordMutation = useRegisterWithEmailAndPasswordMutation({
     options: {
-      onSuccess: () => {
-        setStore({ session: { isLoginIn: true } });
+      onSuccess: (data) => {
+        const user: User = {
+          uid: data.user.uid,
+          displayName: data.user.displayName || '',
+          email: data.user.email || '',
+          phoneNumber: null,
+          photoURL: data.user.photoURL,
+          pokemons: []
+        };
+        dispatch(setUser(user));
+        dispatch(setLoginStatus(true));
         navigate(ROUTES.POKEMONS);
       },
       onError: (error) => {

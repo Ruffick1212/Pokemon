@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import { Button, Input, ModalProps, Typography } from '@common';
 import { citySchema, nameSchema } from '@utils/constants';
-import { useStore } from '@utils/contexts';
+import { useAppSelector } from '../../../../redux';
 import { useUpdateDocumentMutation } from '@utils/firebase';
 
 import styles from './SettingChangeModalContent.module.css';
@@ -27,7 +27,7 @@ export const SettingChangeModalContent: React.FC<SettingChangeModalContentProps>
   setting,
   onClose
 }) => {
-  const { user } = useStore();
+  const { user } = useAppSelector((state) => state.session);
   const updateDocumentMutation = useUpdateDocumentMutation({
     options: {
       onSuccess: () => {

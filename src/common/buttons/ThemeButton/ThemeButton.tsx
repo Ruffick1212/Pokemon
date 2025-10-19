@@ -1,4 +1,4 @@
-import { useTheme } from '@utils/contexts';
+import { useAppSelector, useAppDispatch, toggleTheme } from '../../../redux';
 
 const Sun = () => (
   <svg viewBox='0 0 24 24' width='30' height='30'>
@@ -18,10 +18,11 @@ const Moon = () => (
   </svg>
 );
 export const ThemeButton = () => {
-  const { theme, setTheme } = useTheme();
+  const theme = useAppSelector((state) => state.theme.theme);
+  const dispatch = useAppDispatch();
 
   return (
-    <button onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+    <button onClick={() => dispatch(toggleTheme())}>
       {theme === 'dark' ? <Moon /> : <Sun />}
     </button>
   );

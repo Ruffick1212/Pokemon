@@ -8,7 +8,7 @@ interface InputProps extends React.ComponentPropsWithRef<'input'> {
   error?: string;
 }
 
-export const Input: React.FC<InputProps> = React.forwardRef(
+export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ id, placeholder, error, ...props }, inputRef) => (
     <label htmlFor={id}>
       <div className={styles.label}>{placeholder}</div>
