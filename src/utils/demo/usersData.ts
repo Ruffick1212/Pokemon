@@ -1,4 +1,4 @@
-import { User } from '../../redux/slices/usersSlice';
+import { User } from '@redux/slices/usersSlice';
 
 // Демо-данные для пользователей
 export const DEMO_USERS: User[] = [

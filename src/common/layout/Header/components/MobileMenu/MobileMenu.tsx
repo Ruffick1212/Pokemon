@@ -3,16 +3,16 @@ import { Link } from 'react-router-dom';
 
 import { Button, Divider, ThemeButton, Typography, UserCard } from '@common';
 import { ROUTES } from '@utils/constants';
-import { INITIAL_STORE, useStore } from '@utils/contexts';
-import { useAuthState, useLogoutMutation } from '@utils/firebase';
+import { useLogoutMutation } from '@utils/firebase';
+import { useAppSelector, useAppDispatch, logout } from '@redux';
 
 import { Burger } from '../Burger/Burger';
 
 import styles from './MobileMenu.module.css';
 
 export const MobileMenu = () => {
-  const { setStore } = useStore();
-  const authState = useAuthState();
+  const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.session);
 
   const logoutMutation = useLogoutMutation();
   const [isActive, setIsActive] = React.useState(false);
@@ -29,7 +29,7 @@ export const MobileMenu = () => {
 
       {isActive && (
         <div className={styles.navmenu}>
-          {authState.data && <UserCard user={authState.data} />}
+          {user && <UserCard user={user} />}
           <Divider title='NAVIGATION' />
           <nav>
             <ul aria-hidden onClick={() => setIsActive(false)} className={styles.navigation}>
@@ -38,7 +38,7 @@ export const MobileMenu = () => {
                   <Link to={ROUTES.POKEMONS}>Pokemons</Link>
                 </Typography>
               </li>
-              {authState.data?.uid && (
+              {user?.uid && (
                 <>
                   <li>
                     <Typography variant='title-regular'>
@@ -63,7 +63,7 @@ export const MobileMenu = () => {
           <Button
             onClick={() => {
               logoutMutation.mutate({});
-              setStore(INITIAL_STORE);
+              dispatch(logout());
             }}
           >
             LOGOUT

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAppSelector, useAppDispatch, nextPage, prevPage, setCurrentPage } from '../../../redux';
+import { useAppSelector, useAppDispatch, nextPage, prevPage, setCurrentPage } from '@redux';
 
 import styles from './Pagination.module.css';
 

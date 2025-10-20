@@ -1,4 +1,4 @@
-import { useAppSelector, useAppDispatch, toggleTheme } from '../../../redux';
+import { useAppSelector, useAppDispatch, toggleTheme } from '@redux';
 
 const Sun = () => (
   <svg viewBox='0 0 24 24' width='30' height='30'>

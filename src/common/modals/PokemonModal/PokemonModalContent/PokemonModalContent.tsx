@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, ModalProps, PokemonTypes, Spinner, Typography } from '@common';
 import { useRequestPokemonByIdQuery } from '@utils/api';
-import { useAppSelector, useAppDispatch, addPokemonToUser, addPokemonToCurrentUser } from '../../../../redux';
+import { useAppSelector, useAppDispatch, addPokemonToUser, addPokemonToCurrentUser } from '@redux';
 
 import styles from './PokemonModalContent.module.css';
 

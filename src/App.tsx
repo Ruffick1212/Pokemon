@@ -5,7 +5,7 @@ import { Layout } from '@common/layout';
 import { ThemeProvider } from '@common/providers/ThemeProvider';
 import { AuthPage, PokemonPage, PokemonsPage, ProfilePage, SettingsPage, UsersPage } from '@pages';
 import { ROUTES } from '@utils/constants';
-import { useAppSelector } from './redux';
+import { useAppSelector } from '@redux';
 
 import '@assets/css/global.css';
 

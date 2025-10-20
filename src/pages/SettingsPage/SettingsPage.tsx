@@ -4,7 +4,7 @@ import React from 'react';
 import { IconButton, SettingChangeModal, Spinner, UploadPhotoModal } from '@common';
 import { PenIcon } from '@common/icons';
 import type { SettingModalItem } from '@common/modals';
-import { useAuthState } from '@utils/firebase';
+import { useAppSelector } from '@redux';
 
 import { Setting } from './Setting/Setting';
 
@@ -14,10 +14,9 @@ export const SettingsPage = () => {
   const [isShowUploadPhotoModal, setIsShowUploadPhotoModal] = React.useState(false);
   const [selectedSetting, setSelectedSetting] = React.useState<SettingModalItem | null>(null);
 
-  const authState = useAuthState();
+  const { user } = useAppSelector((state) => state.session);
 
-  if (!authState.data) return <Spinner />;
-  const user = authState.data;
+  if (!user) return <Spinner />;
 
   const photoURL = user.photoURL!;
 

@@ -1,14 +1,14 @@
 import classnames from 'classnames';
 
 import { Button, PokemonShortCard, Spinner, Typography, UserCard } from '@common';
-import { useAppSelector, useAppDispatch, logout } from '../../redux';
+import { useAppSelector, useAppDispatch, logout, RootState } from '../../redux';
 import { useLogoutMutation } from '@utils/firebase';
 
 import styles from './ProfilePage.module.css';
 
 export const ProfilePage = () => {
   const dispatch = useAppDispatch();
-  const { user } = useAppSelector((state) => state.session);
+  const { user } = useAppSelector((state: RootState) => state.session);
   const logoutMutation = useLogoutMutation();
 
   if (!user) return <Spinner />;

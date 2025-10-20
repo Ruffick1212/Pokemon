@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Divider, GoogleButton } from '@common';
 import { ROUTES } from '@utils/constants';
 import { useLogInWithGoogleMutation } from '@utils/firebase';
-import { useAppDispatch, setLoginStatus, setUser } from '../../redux';
+import { useAppDispatch, setLoginStatus, setUser } from '@redux';
 
 import { SignInForm } from './components/SignInForm/SignInForm';
 import { SignUpForm } from './components/SignUpForm/SignUpForm';

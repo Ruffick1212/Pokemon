@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '@common';
 import { citySchema, emailSchema, nameSchema, passwordSchema, ROUTES } from '@utils/constants';
 import { useRegisterWithEmailAndPasswordMutation } from '@utils/firebase';
-import { useAppDispatch, setLoginStatus, setUser } from '../../../../redux';
+import { useAppDispatch, setLoginStatus, setUser } from '@redux';
 
 import styles from '../../AuthPage.module.css';
 

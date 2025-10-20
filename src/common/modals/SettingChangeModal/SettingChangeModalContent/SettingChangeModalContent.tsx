@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import { Button, Input, ModalProps, Typography } from '@common';
 import { citySchema, nameSchema } from '@utils/constants';
-import { useAppSelector } from '../../../../redux';
+import { useAppSelector } from '@redux';
 import { useUpdateDocumentMutation } from '@utils/firebase';
 
 import styles from './SettingChangeModalContent.module.css';

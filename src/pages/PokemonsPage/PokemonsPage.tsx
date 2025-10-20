@@ -4,13 +4,13 @@ import { Pagination, PokemonModal, Spinner } from '@common';
 import { useRequestPokemonInfiniteQuery } from '@utils/api';
 import { KEYS } from '@utils/constants';
 import { getPokemonId } from '@utils/helpers';
-import { useAppSelector, useAppDispatch, setTotalItems } from '../../redux';
+import { useAppSelector, useAppDispatch, setTotalItems, RootState } from '../../redux';
 
 import styles from './PokemonsPage.module.css';
 
 export const PokemonsPage: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { currentPage, itemsPerPage } = useAppSelector((state) => state.pagination);
+  const { currentPage, itemsPerPage } = useAppSelector((state: RootState) => state.pagination);
   const [selectedPokemonId, setSelectedPokemonId] = React.useState<Pokemon['id'] | null>(null);
   
   const offset = (currentPage - 1) * itemsPerPage;

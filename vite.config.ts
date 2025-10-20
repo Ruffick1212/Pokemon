@@ -18,7 +18,8 @@ export default defineConfig({
       '@utils/contexts': path.resolve(__dirname, './src/utils/contexts'),
       '@utils/hooks': path.resolve(__dirname, './src/utils/hooks'),
       '@features': path.resolve(__dirname, './src/features'),
-      '@assets': path.resolve(__dirname, './src/assets')
+      '@assets': path.resolve(__dirname, './src/assets'),
+      '@redux': path.resolve(__dirname, './src/redux')
     }
   }
 });
