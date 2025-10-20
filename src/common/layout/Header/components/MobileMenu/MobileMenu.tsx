@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { Button, Divider, ThemeButton, Typography, UserCard } from '@common';
 import { ROUTES } from '@utils/constants';
 import { useLogoutMutation } from '@utils/firebase';
-import { useAppSelector, useAppDispatch, logout } from '@redux';
+import { useAppSelector, useAppDispatch, logout, clearUser, selectCurrentUser } from '@redux';
 
 import { Burger } from '../Burger/Burger';
 
@@ -12,10 +12,17 @@ import styles from './MobileMenu.module.css';
 
 export const MobileMenu = () => {
   const dispatch = useAppDispatch();
-  const { user } = useAppSelector((state) => state.session);
+  const user = useAppSelector(selectCurrentUser);
 
   const logoutMutation = useLogoutMutation();
   const [isActive, setIsActive] = React.useState(false);
+
+  // Добавляем отладочную информацию
+  React.useEffect(() => {
+    console.log('MobileMenu user:', user);
+  }, [user]);
+
+  // Убираем ранний return - показываем меню всегда
 
   return (
     <div className={styles.mobile_header_container}>
@@ -38,7 +45,7 @@ export const MobileMenu = () => {
                   <Link to={ROUTES.POKEMONS}>Pokemons</Link>
                 </Typography>
               </li>
-              {user?.uid && (
+              {user && (
                 <>
                   <li>
                     <Typography variant='title-regular'>
@@ -64,6 +71,7 @@ export const MobileMenu = () => {
             onClick={() => {
               logoutMutation.mutate({});
               dispatch(logout());
+              dispatch(clearUser());
             }}
           >
             LOGOUT

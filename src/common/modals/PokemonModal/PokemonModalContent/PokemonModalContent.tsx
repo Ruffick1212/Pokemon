@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { Button, ModalProps, PokemonTypes, Spinner, Typography } from '@common';
 import { useRequestPokemonByIdQuery } from '@utils/api';
-import { useAppSelector, useAppDispatch, addPokemonToUser, addPokemonToCurrentUser } from '@redux';
+import { useAppSelector, useAppDispatch, addPokemonToUser } from '@redux';
+import { addPokemonToCurrentUser } from '../../../../redux/slices/userSlice';
 
 import styles from './PokemonModalContent.module.css';
 
@@ -14,15 +15,16 @@ interface PokemonModalContentProps extends Pick<ModalProps, 'onClose'> {
 export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemonId, onClose }) => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const { isLoginIn, user } = useAppSelector((state) => state.session);
+  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const { currentUser } = useAppSelector((state) => state.user);
   const requestPokemonByIdQuery = useRequestPokemonByIdQuery({ id: pokemonId });
 
-  if (requestPokemonByIdQuery.isLoading || !requestPokemonByIdQuery.data?.data || !user)
+  if (requestPokemonByIdQuery.isLoading || !requestPokemonByIdQuery.data?.data || !currentUser)
     return <Spinner />;
 
   const isShowAddButton =
-    isLoginIn &&
-    !user.pokemons.some((pokemon) => pokemonId === pokemon.id);
+    isAuthenticated &&
+    !currentUser.pokemons.some((pokemon) => pokemonId === pokemon.id);
 
   const pokemon = requestPokemonByIdQuery.data.data;
 
@@ -44,12 +46,12 @@ export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemo
               image: pokemon.sprites.front_default
             };
             
-            // Обновляем текущего пользователя в session
+            // Обновляем покемоны текущего пользователя
             dispatch(addPokemonToCurrentUser(pokemonData));
             
             // Обновляем пользователя в списке users
             dispatch(addPokemonToUser({
-              userId: user.uid,
+              userId: currentUser.id,
               pokemon: pokemonData
             }));
             

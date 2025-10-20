@@ -2,7 +2,9 @@ import { configureStore } from '@reduxjs/toolkit';
 import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import sessionReducer from './slices/sessionSlice';
+import authReducer from './slices/authSlice';
+import userReducer from './slices/userSlice';
+import userPokemonsReducer from './slices/userPokemonsSlice';
 import themeReducer from './slices/themeSlice';
 import usersReducer from './slices/usersSlice';
 import paginationReducer from './slices/paginationSlice';
@@ -10,12 +12,14 @@ import paginationReducer from './slices/paginationSlice';
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['session', 'theme'] 
+  whitelist: ['auth', 'user', 'theme'] 
 };
 
 export const store = configureStore({
   reducer: {
-    session: persistReducer(persistConfig, sessionReducer),
+    auth: persistReducer(persistConfig, authReducer),
+    user: persistReducer(persistConfig, userReducer),
+    userPokemons: userPokemonsReducer,
     theme: persistReducer(persistConfig, themeReducer),
     users: usersReducer,
     pagination: paginationReducer

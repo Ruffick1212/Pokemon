@@ -10,8 +10,12 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 
   React.useEffect(() => {
     const root = window.document.documentElement;
-    root.classList.remove(theme === 'dark' ? 'light' : 'dark');
-    root.classList.add(theme);
+    const validTheme = theme === 'dark' || theme === 'light' ? theme : 'dark';
+    
+    // Удаляем все возможные темы
+    root.classList.remove('dark', 'light');
+    // Добавляем текущую тему
+    root.classList.add(validTheme);
   }, [theme]);
 
   return <>{children}</>;

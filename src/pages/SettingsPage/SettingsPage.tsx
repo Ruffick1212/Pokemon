@@ -14,11 +14,11 @@ export const SettingsPage = () => {
   const [isShowUploadPhotoModal, setIsShowUploadPhotoModal] = React.useState(false);
   const [selectedSetting, setSelectedSetting] = React.useState<SettingModalItem | null>(null);
 
-  const { user } = useAppSelector((state) => state.session);
+  const { currentUser } = useAppSelector((state) => state.user);
 
-  if (!user) return <Spinner />;
+  if (!currentUser) return <Spinner />;
 
-  const photoURL = user.photoURL!;
+  const photoURL = currentUser.photoURL!;
 
   return (
     <div className={classnames('page', styles.settings_container)}>
@@ -34,19 +34,19 @@ export const SettingsPage = () => {
       <div className='card'>
         <ul className={styles.settings}>
           <li>
-            <Setting label='User id' value={user.uid} />
+            <Setting label='User id' value={currentUser.id} />
           </li>
-          {user.email && (
+          {currentUser.email && (
             <li>
-              <Setting label='Email' value={user.email} />
+              <Setting label='Email' value={currentUser.email} />
             </li>
           )}
-          {user.displayName && (
+          {currentUser.name && (
             <li>
               <Setting
                 label='Your name'
-                value={user.displayName}
-                onClick={() => setSelectedSetting({ type: 'displayName', value: user.displayName })}
+                value={currentUser.name}
+                onClick={() => setSelectedSetting({ type: 'displayName', value: currentUser.name })}
               />
             </li>
           )}
@@ -54,14 +54,14 @@ export const SettingsPage = () => {
           <li>
             <Setting
               label='City'
-              value={user.city ?? 'no data'}
-              onClick={() => setSelectedSetting({ type: 'city', value: user.city ?? '' })}
+              value={currentUser.city ?? 'no data'}
+              onClick={() => setSelectedSetting({ type: 'city', value: currentUser.city ?? '' })}
             />
           </li>
         </ul>
       </div>
       <UploadPhotoModal
-        uid={user.uid}
+        uid={currentUser.id}
         isShowing={isShowUploadPhotoModal}
         onClose={() => setIsShowUploadPhotoModal(false)}
       />

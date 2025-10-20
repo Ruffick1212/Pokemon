@@ -4,7 +4,19 @@
 }
 
 .pokemon {
-  @apply flex items-center justify-between gap-1;
+  @apply flex items-center gap-3;
+}
+
+.pokemon_image_container {
+  @apply flex-shrink-0;
+}
+
+.pokemon_image {
+  @apply w-12 h-12 object-contain;
+}
+
+.pokemon_info {
+  @apply flex flex-col gap-1;
 }
 
 .pokemon_number {

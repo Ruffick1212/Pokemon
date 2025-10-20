@@ -1,5 +1,5 @@
 import React from 'react';
-import { User } from '@redux/slices/usersSlice';
+import { User } from '../../../redux/slices/usersSlice';
 
 import styles from './UserCard.module.css';
 

@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 
 import { Button, Input, ModalProps, Typography } from '@common';
 import { citySchema, nameSchema } from '@utils/constants';
-import { useAppSelector } from '@redux';
+import { useAppSelector, useAppDispatch, updateCurrentUser, updateUser } from '@redux';
 import { useUpdateDocumentMutation } from '@utils/firebase';
 
 import styles from './SettingChangeModalContent.module.css';
@@ -27,10 +27,15 @@ export const SettingChangeModalContent: React.FC<SettingChangeModalContentProps>
   setting,
   onClose
 }) => {
-  const { user } = useAppSelector((state) => state.session);
+  const dispatch = useAppDispatch();
+  const { currentUser } = useAppSelector((state) => state.user);
   const updateDocumentMutation = useUpdateDocumentMutation({
     options: {
-      onSuccess: () => {
+      onSuccess: (data) => {
+        // Обновляем Redux состояние с новыми данными
+        dispatch(updateCurrentUser(data));
+        // Также обновляем пользователя в списке пользователей
+        dispatch(updateUser({ userId: currentUser.id, userData: data }));
         onClose();
       }
     }
@@ -51,7 +56,7 @@ export const SettingChangeModalContent: React.FC<SettingChangeModalContentProps>
         updateDocumentMutation.mutate({
           collection: 'users',
           data: { [setting.type]: values[setting.type] },
-          id: user.uid
+          id: currentUser.id
         })
       )}
     >

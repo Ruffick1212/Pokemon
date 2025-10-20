@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Divider, GoogleButton } from '@common';
 import { ROUTES } from '@utils/constants';
 import { useLogInWithGoogleMutation } from '@utils/firebase';
-import { useAppDispatch, setLoginStatus, setUser } from '@redux';
+import { useAppDispatch, setAuthenticated, setCurrentUser } from '@redux';
 
 import { SignInForm } from './components/SignInForm/SignInForm';
 import { SignUpForm } from './components/SignUpForm/SignUpForm';
@@ -21,15 +21,14 @@ export const AuthPage = () => {
     options: {
       onSuccess: (data) => {
         const user: User = {
-          uid: data.user.uid,
-          displayName: data.user.displayName || '',
+          id: data.user.uid,
+          name: data.user.displayName || '',
           email: data.user.email || '',
-          phoneNumber: null,
           photoURL: data.user.photoURL,
           pokemons: []
         };
-        dispatch(setUser(user));
-        dispatch(setLoginStatus(true));
+        dispatch(setCurrentUser(user));
+        dispatch(setAuthenticated(true));
         navigate(ROUTES.POKEMONS);
       }
     }

@@ -1,37 +1,39 @@
 import classnames from 'classnames';
+import React from 'react';
 
 import { Button, PokemonShortCard, Spinner, Typography, UserCard } from '@common';
-import { useAppSelector, useAppDispatch, logout, RootState } from '../../redux';
+import { useAppSelector, useAppDispatch, logout, clearUser, selectCurrentUser } from '../../redux';
 import { useLogoutMutation } from '@utils/firebase';
 
 import styles from './ProfilePage.module.css';
 
-export const ProfilePage = () => {
+export const ProfilePage = React.memo(() => {
   const dispatch = useAppDispatch();
-  const { user } = useAppSelector((state: RootState) => state.session);
+  const currentUser = useAppSelector(selectCurrentUser);
   const logoutMutation = useLogoutMutation();
 
-  if (!user) return <Spinner />;
+  const handleLogout = React.useCallback(() => {
+    logoutMutation.mutate({});
+    dispatch(logout());
+    dispatch(clearUser());
+  }, [logoutMutation, dispatch]);
+
+  if (!currentUser) return <Spinner />;
 
   return (
     <div className={classnames('page', styles.profile_container)}>
-      <UserCard user={user} />
+      <UserCard user={currentUser} />
       <div>
         <Typography variant='title'>Team</Typography>
         <div className={styles.team}>
-          {user.pokemons.map((pokemon: any) => (
+          {currentUser.pokemons.map((pokemon: any) => (
             <PokemonShortCard key={pokemon.id} name={pokemon.name} />
           ))}
         </div>
       </div>
-      <Button
-        onClick={() => {
-          logoutMutation.mutate({});
-          dispatch(logout());
-        }}
-      >
+      <Button onClick={handleLogout}>
         LOGOUT
       </Button>
     </div>
   );
-};
+});

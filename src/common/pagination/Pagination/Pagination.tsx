@@ -1,5 +1,5 @@
 import React from 'react';
-import { useAppSelector, useAppDispatch, nextPage, prevPage, setCurrentPage } from '@redux';
+import { useAppSelector, useAppDispatch, nextPage, prevPage, setCurrentPage, selectPaginationInfo } from '../../../redux';
 
 import styles from './Pagination.module.css';
 
@@ -7,30 +7,30 @@ interface PaginationProps {
   onPageChange?: (page: number) => void;
 }
 
-export const Pagination: React.FC<PaginationProps> = ({ onPageChange }) => {
+export const Pagination: React.FC<PaginationProps> = React.memo(({ onPageChange }) => {
   const dispatch = useAppDispatch();
-  const { currentPage, totalPages } = useAppSelector((state) => state.pagination);
+  const { currentPage, totalPages } = useAppSelector(selectPaginationInfo);
 
-  const handleNextPage = () => {
+  const handleNextPage = React.useCallback(() => {
     if (currentPage < totalPages) {
       dispatch(nextPage());
       onPageChange?.(currentPage + 1);
     }
-  };
+  }, [dispatch, currentPage, totalPages, onPageChange]);
 
-  const handlePrevPage = () => {
+  const handlePrevPage = React.useCallback(() => {
     if (currentPage > 1) {
       dispatch(prevPage());
       onPageChange?.(currentPage - 1);
     }
-  };
+  }, [dispatch, currentPage, onPageChange]);
 
-  const handlePageClick = (page: number) => {
+  const handlePageClick = React.useCallback((page: number) => {
     dispatch(setCurrentPage(page));
     onPageChange?.(page);
-  };
+  }, [dispatch, onPageChange]);
 
-  const getVisiblePages = () => {
+  const getVisiblePages = React.useCallback(() => {
     const delta = 2;
     const range = [];
     const rangeWithDots = [];
@@ -54,7 +54,7 @@ export const Pagination: React.FC<PaginationProps> = ({ onPageChange }) => {
     }
 
     return rangeWithDots;
-  };
+  }, [currentPage, totalPages]);
 
   if (totalPages <= 1) return null;
 
@@ -92,4 +92,4 @@ export const Pagination: React.FC<PaginationProps> = ({ onPageChange }) => {
       </button>
     </div>
   );
-};
+});

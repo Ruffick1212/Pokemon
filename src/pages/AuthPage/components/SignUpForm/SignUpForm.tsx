@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button, Input } from '@common';
 import { citySchema, emailSchema, nameSchema, passwordSchema, ROUTES } from '@utils/constants';
 import { useRegisterWithEmailAndPasswordMutation } from '@utils/firebase';
-import { useAppDispatch, setLoginStatus, setUser } from '@redux';
+import { useAppDispatch, setAuthenticated, setCurrentUser } from '@redux';
 
 import styles from '../../AuthPage.module.css';
 
@@ -21,15 +21,14 @@ export const SignUpForm: React.FC = () => {
     options: {
       onSuccess: (data) => {
         const user: User = {
-          uid: data.user.uid,
-          displayName: data.user.displayName || '',
+          id: data.user.uid,
+          name: data.user.displayName || '',
           email: data.user.email || '',
-          phoneNumber: null,
           photoURL: data.user.photoURL,
           pokemons: []
         };
-        dispatch(setUser(user));
-        dispatch(setLoginStatus(true));
+        dispatch(setCurrentUser(user));
+        dispatch(setAuthenticated(true));
         navigate(ROUTES.POKEMONS);
       },
       onError: (error) => {
@@ -56,9 +55,9 @@ export const SignUpForm: React.FC = () => {
     >
       <h1 className={styles.title}>Sign up</h1>
       <Input
-        {...register('displayName', nameSchema)}
+        {...register('name', nameSchema)}
         disabled={loading}
-        error={errors.displayName?.message}
+        error={errors.name?.message}
         placeholder='name'
       />
       <Input

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { UserCard } from '@common';
-import { useAppSelector, useAppDispatch, setUsers } from '../../redux';
+import { useAppSelector, useAppDispatch, setUsers, selectCurrentUser } from '../../redux';
 import { getDemoUsers } from '../../utils/demo/usersData';
 
 import styles from './UsersPage.module.css';
@@ -8,7 +8,7 @@ import styles from './UsersPage.module.css';
 export const UsersPage = () => {
   const dispatch = useAppDispatch();
   const { users, isLoading } = useAppSelector((state) => state.users);
-  const { user: currentUser } = useAppSelector((state) => state.session);
+  const currentUser = useAppSelector(selectCurrentUser);
 
   useEffect(() => {
     // Загружаем демо-данные пользователей
@@ -38,7 +38,7 @@ export const UsersPage = () => {
       <div className={styles.users}>
             {users.map((user: any) => (
               <UserCard 
-                key={user.uid} 
+                key={user.id} 
                 user={user}
               />
             ))}

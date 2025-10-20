@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { Button, ThemeButton, Typography } from '@common';
 import { ROUTES } from '@utils/constants';
 import { useLogoutMutation } from '@utils/firebase';
-import { useAppSelector, useAppDispatch, logout } from '@redux';
+import { useAppSelector, useAppDispatch, logout, clearUser, selectCurrentUser } from '@redux';
 
 import styles from './DesktopHeader.module.css';
 
 export const DesktopHeader = () => {
   const dispatch = useAppDispatch();
-  const { user } = useAppSelector((state) => state.session);
+  const user = useAppSelector(selectCurrentUser);
 
   const logoutMutation = useLogoutMutation();
 
@@ -25,7 +25,7 @@ export const DesktopHeader = () => {
                   <Link to={ROUTES.POKEMONS}>Pokemons</Link>
                 </Typography>
               </li>
-              {user?.uid && (
+              {user && (
                 <>
                   <li>
                     <Typography variant='title-regular'>
@@ -59,6 +59,7 @@ export const DesktopHeader = () => {
             onClick={() => {
               logoutMutation.mutate({});
               dispatch(logout());
+              dispatch(clearUser());
             }}
           >
             LOGOUT

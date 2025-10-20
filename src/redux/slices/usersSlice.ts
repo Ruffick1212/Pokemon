@@ -60,9 +60,16 @@ export const usersSlice = createSlice({
       if (user) {
         user.pokemons = user.pokemons.filter(p => p.id !== pokemonId);
       }
+    },
+    updateUser: (state, action: PayloadAction<{ userId: string; userData: Partial<User> }>) => {
+      const { userId, userData } = action.payload;
+      const user = state.users.find(u => u.uid === userId);
+      if (user) {
+        Object.assign(user, userData);
+      }
     }
   }
 });
 
-export const { setUsers, setLoading, setError, addPokemonToUser, removePokemonFromUser } = usersSlice.actions;
+export const { setUsers, setLoading, setError, addPokemonToUser, removePokemonFromUser, updateUser } = usersSlice.actions;
 export default usersSlice.reducer;

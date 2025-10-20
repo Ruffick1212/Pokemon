@@ -1,16 +1,46 @@
 import React from 'react';
 
 import { Pagination, PokemonModal, Spinner } from '@common';
-import { useRequestPokemonInfiniteQuery } from '@utils/api';
+import { useRequestPokemonInfiniteQuery, useRequestPokemonByIdQuery } from '@utils/api';
 import { KEYS } from '@utils/constants';
 import { getPokemonId } from '@utils/helpers';
-import { useAppSelector, useAppDispatch, setTotalItems, RootState } from '../../redux';
+import { useAppSelector, useAppDispatch, setTotalItems, selectPaginationInfo } from '../../redux';
 
 import styles from './PokemonsPage.module.css';
 
+// Компонент для отображения покемона с картинкой
+const PokemonCard: React.FC<{ pokemonId: number; pokemonName: string }> = React.memo(({ pokemonId, pokemonName }) => {
+  const { data: pokemonData, isLoading } = useRequestPokemonByIdQuery({ id: pokemonId });
+  
+  if (isLoading || !pokemonData?.data) {
+    return (
+      <div className={styles.pokemon}>
+        <div className={styles.pokemon_name}>{pokemonName}</div>
+        <div className={styles.pokemon_number}>{getPokemonId(pokemonId)}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.pokemon}>
+      <div className={styles.pokemon_image_container}>
+        <img 
+          src={pokemonData.data.sprites.front_default || ''} 
+          alt={pokemonName}
+          className={styles.pokemon_image}
+        />
+      </div>
+      <div className={styles.pokemon_info}>
+        <div className={styles.pokemon_name}>{pokemonName}</div>
+        <div className={styles.pokemon_number}>{getPokemonId(pokemonId)}</div>
+      </div>
+    </div>
+  );
+});
+
 export const PokemonsPage: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { currentPage, itemsPerPage } = useAppSelector((state: RootState) => state.pagination);
+  const { currentPage, itemsPerPage } = useAppSelector(selectPaginationInfo);
   const [selectedPokemonId, setSelectedPokemonId] = React.useState<Pokemon['id'] | null>(null);
   
   const offset = (currentPage - 1) * itemsPerPage;
@@ -22,12 +52,27 @@ export const PokemonsPage: React.FC = () => {
     }
   }, [data, dispatch]);
 
-  if (isLoading || !data) return <Spinner />;
+  // Мемоизируем вычисление покемонов
+  const pokemons = React.useMemo(() => {
+    if (!data) return [];
+    return data.pages.reduce(
+      (pokemons: NamedAPIResource[], { data }) => [...pokemons, ...data.results],
+      []
+    );
+  }, [data]);
 
-  const pokemons = data.pages.reduce(
-    (pokemons: NamedAPIResource[], { data }) => [...pokemons, ...data.results],
-    []
-  );
+  // Мемоизируем обработчики событий
+  const handlePokemonClick = React.useCallback((id: number) => {
+    setSelectedPokemonId(id);
+  }, []);
+
+  const handleKeyDown = React.useCallback((event: React.KeyboardEvent, id: number) => {
+    if (event.key === KEYS.ENTER) {
+      setSelectedPokemonId(id);
+    }
+  }, []);
+
+  if (isLoading || !data) return <Spinner />;
 
   return (
     <div className='page'>
@@ -41,15 +86,10 @@ export const PokemonsPage: React.FC = () => {
               className='card'
               role='button'
               tabIndex={0}
-              onKeyDown={(event) => {
-                if (event.key === KEYS.ENTER) setSelectedPokemonId(id);
-              }}
-              onClick={() => setSelectedPokemonId(id)}
+              onKeyDown={(event) => handleKeyDown(event, id)}
+              onClick={() => handlePokemonClick(id)}
             >
-              <div className={styles.pokemon}>
-                <div className={styles.pokemon_name}>{pokemon.name}</div>
-                <div className={styles.pokemon_number}>{getPokemonId(id)}</div>
-              </div>
+              <PokemonCard pokemonId={id} pokemonName={pokemon.name} />
             </div>
           );
         })}
