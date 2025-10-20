@@ -4,6 +4,7 @@ export * from './Divider/Divider';
 export * from './fields';
 export * from './layout';
 export * from './modals';
+export * from './pagination';
 export * from './pokemon';
 export * from './Spinner/Spinner';
 export * from './Typography/Typography';

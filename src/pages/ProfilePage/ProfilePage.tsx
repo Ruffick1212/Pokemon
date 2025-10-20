@@ -1,18 +1,17 @@
 import classnames from 'classnames';
 
 import { Button, PokemonShortCard, Spinner, Typography, UserCard } from '@common';
-import { INITIAL_STORE, useStore } from '@utils/contexts';
-import { useAuthState, useLogoutMutation } from '@utils/firebase';
+import { useAppSelector, useAppDispatch, logout } from '../../redux';
+import { useLogoutMutation } from '@utils/firebase';
 
 import styles from './ProfilePage.module.css';
 
 export const ProfilePage = () => {
-  const { setStore } = useStore();
-  const authState = useAuthState();
+  const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.session);
   const logoutMutation = useLogoutMutation();
 
-  if (!authState.data) return <Spinner />;
-  const user = authState.data;
+  if (!user) return <Spinner />;
 
   return (
     <div className={classnames('page', styles.profile_container)}>
@@ -20,7 +19,7 @@ export const ProfilePage = () => {
       <div>
         <Typography variant='title'>Team</Typography>
         <div className={styles.team}>
-          {user.pokemons.map((pokemon) => (
+          {user.pokemons.map((pokemon: any) => (
             <PokemonShortCard key={pokemon.id} name={pokemon.name} />
           ))}
         </div>
@@ -28,7 +27,7 @@ export const ProfilePage = () => {
       <Button
         onClick={() => {
           logoutMutation.mutate({});
-          setStore(INITIAL_STORE);
+          dispatch(logout());
         }}
       >
         LOGOUT

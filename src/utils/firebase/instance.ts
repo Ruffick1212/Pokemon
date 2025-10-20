@@ -26,7 +26,8 @@ try {
 }
 
 export const app = initializeApp(firebaseConfig);
-export const analytics = getAnalytics(app);
+// Отключаем analytics в демо-режиме
+export const analytics = null;
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 export const storage = getStorage(app);

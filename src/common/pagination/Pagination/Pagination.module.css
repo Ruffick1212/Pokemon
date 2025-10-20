@@ -1,0 +1,42 @@
+.pagination {
+  @apply flex items-center justify-center gap-2 mt-8;
+}
+
+.pageButton {
+  @apply px-3 py-2 text-sm font-medium rounded-md transition-colors;
+}
+
+.pageButton:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.prevButton,
+.nextButton {
+  @apply bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-gray-600;
+}
+
+.pageNumbers {
+  @apply flex items-center gap-1;
+}
+
+.pageNumber {
+  @apply bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700;
+}
+
+.pageNumber.active {
+  @apply bg-blue-500 text-white border-blue-500 hover:bg-blue-600;
+}
+
+.pageNumber:disabled {
+  @apply cursor-default hover:bg-white dark:hover:bg-gray-800;
+}
+
+@media (max-width: 640px) {
+  .pagination {
+    @apply flex-col gap-4;
+  }
+  
+  .pageNumbers {
+    @apply flex-wrap justify-center;
+  }
+}

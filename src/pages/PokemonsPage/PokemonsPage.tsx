@@ -1,23 +1,26 @@
 import React from 'react';
 
-import { PokemonModal, Spinner } from '@common';
+import { Pagination, PokemonModal, Spinner } from '@common';
 import { useRequestPokemonInfiniteQuery } from '@utils/api';
 import { KEYS } from '@utils/constants';
 import { getPokemonId } from '@utils/helpers';
-import { useInView } from '@utils/hooks';
+import { useAppSelector, useAppDispatch, setTotalItems } from '../../redux';
 
 import styles from './PokemonsPage.module.css';
 
 export const PokemonsPage: React.FC = () => {
-  const { isInView, ref } = useInView();
+  const dispatch = useAppDispatch();
+  const { currentPage, itemsPerPage } = useAppSelector((state) => state.pagination);
   const [selectedPokemonId, setSelectedPokemonId] = React.useState<Pokemon['id'] | null>(null);
-  const { data, fetchNextPage, isLoading, hasNextPage } = useRequestPokemonInfiniteQuery();
+  
+  const offset = (currentPage - 1) * itemsPerPage;
+  const { data, isLoading } = useRequestPokemonInfiniteQuery();
 
   React.useEffect(() => {
-    if (isInView && hasNextPage) {
-      fetchNextPage();
+    if (data?.pages?.[0]?.data?.count) {
+      dispatch(setTotalItems(data.pages[0].data.count));
     }
-  }, [isInView, data]);
+  }, [data, dispatch]);
 
   if (isLoading || !data) return <Spinner />;
 
@@ -29,8 +32,8 @@ export const PokemonsPage: React.FC = () => {
   return (
     <div className='page'>
       <div className={styles.pokemons_container}>
-        {pokemons.map((pokemon, index) => {
-          const id = index + 1;
+        {pokemons.map((pokemon: any, index: number) => {
+          const id = offset + index + 1;
 
           return (
             <div
@@ -43,7 +46,7 @@ export const PokemonsPage: React.FC = () => {
               }}
               onClick={() => setSelectedPokemonId(id)}
             >
-              <div key={index} className={styles.pokemon}>
+              <div className={styles.pokemon}>
                 <div className={styles.pokemon_name}>{pokemon.name}</div>
                 <div className={styles.pokemon_number}>{getPokemonId(id)}</div>
               </div>
@@ -52,13 +55,13 @@ export const PokemonsPage: React.FC = () => {
         })}
       </div>
 
+      <Pagination />
+
       <PokemonModal
         isShowing={!!selectedPokemonId}
         pokemonId={selectedPokemonId}
         onClose={() => setSelectedPokemonId(null)}
       />
-
-      <div ref={ref} />
     </div>
   );
 };

@@ -8,8 +8,8 @@ interface PokemonTypesProps {
 
 export const PokemonTypes: React.FC<PokemonTypesProps> = ({ types }) => (
   <div className={styles.types}>
-    {types.map(({ type }) => (
-      <PokemonType type={type} />
+    {types.map(({ type }, index) => (
+      <PokemonType key={`${type.name}-${index}`} type={type} />
     ))}
   </div>
 );

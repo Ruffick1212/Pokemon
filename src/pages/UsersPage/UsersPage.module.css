@@ -1,5 +1,13 @@
+.title {
+  @apply text-3xl font-bold text-gray-900 dark:text-white mb-6;
+}
+
 .users {
-  @apply grid grid-cols-1 gap-3;
+  @apply grid grid-cols-1 gap-4;
+}
+
+.loading {
+  @apply text-center text-lg text-gray-600 dark:text-gray-300 py-8;
 }
 
 @screen md {

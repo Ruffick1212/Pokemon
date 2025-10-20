@@ -1,47 +1,71 @@
-.content {
-  @apply flex flex-col gap-5;
+.userCard {
+  @apply bg-white dark:bg-slate-700 rounded-lg shadow-md p-6 mb-4;
 }
 
-.content .uid {
-  @apply flex-wrap text-lg font-bold;
+.userInfo {
+  @apply flex items-center mb-4;
 }
 
-.content img {
-  @apply w-20 rounded-lg;
+.avatar {
+  @apply w-16 h-16 rounded-full overflow-hidden mr-4 flex-shrink-0;
 }
 
-.data {
-  @apply font-normal;
+.avatar img {
+  @apply w-full h-full object-cover;
 }
 
-.display_name {
-  @apply text-2xl font-light;
+.defaultAvatar {
+  @apply w-full h-full bg-blue-500 text-white flex items-center justify-center text-2xl font-bold;
 }
 
-.body {
-  @apply flex gap-5;
+.userDetails {
+  @apply flex-1;
 }
 
-.pokemons {
-  @apply grid grid-cols-3 gap-y-3 rounded-lg bg-blue-100 p-3;
+.userName {
+  @apply text-xl font-bold text-gray-900 dark:text-white mb-1;
 }
 
-:global(.dark) .pokemons {
-  @apply bg-slate-600;
+.userEmail {
+  @apply text-sm text-gray-600 dark:text-gray-300 mb-1;
 }
 
-.pokemon {
-  @apply flex justify-center;
+.userPhone {
+  @apply text-sm text-gray-500 dark:text-gray-400;
 }
 
-.pokemon div {
-  @apply h-16 w-16 items-center overflow-hidden rounded-full border-2 border-blue-300;
+.pokemonsSection {
+  @apply border-t border-gray-200 dark:border-gray-600 pt-4;
 }
 
-:global(.dark) .pokemons {
-  @apply border-blue-600;
+.pokemonsTitle {
+  @apply text-lg font-semibold text-gray-900 dark:text-white mb-3;
 }
 
-.pokemon div img {
-  transform: scale(1.5);
+.pokemonsGrid {
+  @apply grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3;
+}
+
+.pokemonCard {
+  @apply bg-gray-50 dark:bg-slate-600 rounded-lg p-3 text-center;
+}
+
+.pokemonImage {
+  @apply w-12 h-12 mx-auto mb-2;
+}
+
+.pokemonName {
+  @apply text-xs text-gray-700 dark:text-gray-300 capitalize;
+}
+
+.addPokemonCard {
+  @apply bg-gray-100 dark:bg-slate-500 rounded-lg p-3 text-center border-2 border-dashed border-gray-300 dark:border-gray-400;
+}
+
+.addPokemonButton {
+  @apply w-12 h-12 mx-auto mb-2 bg-blue-500 hover:bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold transition-colors;
+}
+
+.addPokemonText {
+  @apply text-xs text-gray-600 dark:text-gray-300;
 }

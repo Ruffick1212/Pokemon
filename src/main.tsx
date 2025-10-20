@@ -1,9 +1,10 @@
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
+import { PersistGate } from 'redux-persist/integration/react';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
-import { store } from './redux';
+import { store, persistor } from './redux';
 
 import { App } from './App';
 
@@ -20,9 +21,11 @@ const root = createRoot(container);
 
 root.render(
   <Provider store={store}>
-    <QueryClientProvider client={queryClient}>
-      <App />
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
+    <PersistGate loading={<div>Loading...</div>} persistor={persistor}>
+      <QueryClientProvider client={queryClient}>
+        <App />
+        <ReactQueryDevtools initialIsOpen={false} />
+      </QueryClientProvider>
+    </PersistGate>
   </Provider>
 );

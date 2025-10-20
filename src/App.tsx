@@ -17,9 +17,7 @@ export const AuthApp = () => (
 );
 
 export const App = () => {
-  const { isLoginIn, isLoading } = useAppSelector((state) => state.session);
-
-  if (isLoading) return null;
+  const { isLoginIn } = useAppSelector((state) => state.session);
 
   return (
     <ThemeProvider>

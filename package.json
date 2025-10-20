@@ -23,7 +23,9 @@
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.33.1",
     "react-redux": "^9.2.0",
-    "react-router-dom": "^6.3.0"
+    "react-router-dom": "^6.3.0",
+    "redux": "^5.0.1",
+    "redux-persist": "^6.0.0"
   },
   "devDependencies": {
     "@tanstack/react-query-devtools": "^4.0.10",
