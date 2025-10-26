@@ -19,14 +19,16 @@ export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemo
   const { currentUser } = useAppSelector((state) => state.user);
   const requestPokemonByIdQuery = useRequestPokemonByIdQuery({ id: pokemonId });
 
+
   if (requestPokemonByIdQuery.isLoading || !requestPokemonByIdQuery.data?.data || !currentUser)
     return <Spinner />;
 
+  const pokemon = requestPokemonByIdQuery.data.data;
+
   const isShowAddButton =
     isAuthenticated &&
-    !currentUser.pokemons.some((pokemon) => pokemonId === pokemon.id);
+    !currentUser.pokemons.some((userPokemon) => pokemonId === userPokemon.id);
 
-  const pokemon = requestPokemonByIdQuery.data.data;
 
   return (
     <div className={styles.pokemon_modal}>
@@ -46,10 +48,8 @@ export const PokemonModalContent: React.FC<PokemonModalContentProps> = ({ pokemo
               image: pokemon.sprites.front_default
             };
             
-            // Обновляем покемоны текущего пользователя
             dispatch(addPokemonToCurrentUser(pokemonData));
             
-            // Обновляем пользователя в списке users
             dispatch(addPokemonToUser({
               userId: currentUser.id,
               pokemon: pokemonData

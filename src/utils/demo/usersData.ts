@@ -1,6 +1,5 @@
 import { User } from '@redux/slices/usersSlice';
 
-// Демо-данные для пользователей
 export const DEMO_USERS: User[] = [
   {
     uid: 'demo-user-1',
@@ -68,7 +67,6 @@ export const DEMO_USERS: User[] = [
   }
 ];
 
-// Функция для получения всех пользователей
 export const getDemoUsers = (): User[] => {
   return DEMO_USERS;
 };

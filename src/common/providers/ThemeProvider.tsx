@@ -12,9 +12,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     const root = window.document.documentElement;
     const validTheme = theme === 'dark' || theme === 'light' ? theme : 'dark';
     
-    // Удаляем все возможные темы
     root.classList.remove('dark', 'light');
-    // Добавляем текущую тему
     root.classList.add(validTheme);
   }, [theme]);
 

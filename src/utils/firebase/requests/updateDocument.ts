@@ -7,17 +7,18 @@ export const updateDocument = async <T extends WithFieldValue<DocumentData>>(
   data: T,
   id: string
 ) => {
-  // Проверяем, используем ли мы демо-конфигурацию
   const isDemoMode = import.meta.env.VITE_FIREBASE_CONFIG === undefined;
   
   if (isDemoMode) {
-    // В демо-режиме просто возвращаем данные без обращения к Firebase
     console.log('Demo mode: Simulating document update for', collection, id, data);
     
-    // Имитируем задержку сети
     await new Promise(resolve => setTimeout(resolve, 500));
     
     return data;
+  }
+
+  if (!database) {
+    throw new Error('Database not initialized');
   }
 
   const documentRef = doc(database, collection, id);

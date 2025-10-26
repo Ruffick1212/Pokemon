@@ -52,7 +52,6 @@ export const PokemonsPage: React.FC = () => {
     }
   }, [data, dispatch]);
 
-  // Мемоизируем вычисление покемонов
   const pokemons = React.useMemo(() => {
     if (!data) return [];
     return data.pages.reduce(
@@ -61,7 +60,6 @@ export const PokemonsPage: React.FC = () => {
     );
   }, [data]);
 
-  // Мемоизируем обработчики событий
   const handlePokemonClick = React.useCallback((id: number) => {
     setSelectedPokemonId(id);
   }, []);

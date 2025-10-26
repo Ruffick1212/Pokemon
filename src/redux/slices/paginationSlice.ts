@@ -28,7 +28,6 @@ export const paginationSlice = createSlice({
     setItemsPerPage: (state, action: PayloadAction<number>) => {
       state.itemsPerPage = action.payload;
       state.totalPages = Math.ceil(state.totalItems / action.payload);
-      // Сброс на первую страницу при изменении количества элементов
       state.currentPage = 1;
     },
     nextPage: (state) => {

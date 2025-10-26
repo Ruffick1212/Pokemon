@@ -28,11 +28,6 @@ export const AuthApp = () => (
 
 export const App = () => {
   const { isAuthenticated } = useAppSelector((state) => state.auth);
-  
-  // Отладочная информация
-  React.useEffect(() => {
-    console.log('App isAuthenticated:', isAuthenticated);
-  }, [isAuthenticated]);
 
   return (
     <ThemeProvider>

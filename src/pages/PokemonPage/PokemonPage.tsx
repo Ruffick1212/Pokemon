@@ -53,12 +53,12 @@ export const PokemonPage: React.FC = () => {
             <PokemonStats
               title='Stats'
               stats={requestPokemonByIdQuery.data.data.stats.map(
-                (item) => `${item.stat.name}: ${item.base_stat}`
+                (item: any) => `${item.stat.name}: ${item.base_stat}`
               )}
             />
             <PokemonStats
               title='Abilities'
-              stats={requestPokemonByIdQuery.data.data.abilities.map(({ ability }) => ability.name)}
+              stats={requestPokemonByIdQuery.data.data.abilities.map(({ ability }: { ability: { name: string } }) => ability.name)}
             />
           </div>
         </>

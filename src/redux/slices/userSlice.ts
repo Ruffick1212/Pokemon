@@ -11,6 +11,8 @@ export interface User {
   name: string;
   email: string;
   photoURL?: string;
+  phoneNumber?: string;
+  city?: string;
   pokemons: UserPokemon[];
 }
 
@@ -19,7 +21,6 @@ export interface UserState {
   isLoading: boolean;
 }
 
-// Функция для получения сохраненного состояния пользователя
 const getInitialUserState = (): UserState => {
   try {
     const savedUser = localStorage.getItem('pokedex_user');
@@ -48,7 +49,6 @@ export const userSlice = createSlice({
     setCurrentUser: (state, action: PayloadAction<User | null>) => {
       state.currentUser = action.payload;
       
-      // Обновляем localStorage
       if (action.payload) {
         localStorage.setItem('pokedex_user', JSON.stringify(action.payload));
       } else {
@@ -60,10 +60,8 @@ export const userSlice = createSlice({
     },
     updateCurrentUser: (state, action: PayloadAction<Partial<User>>) => {
       if (state.currentUser) {
-        // Обновляем данные пользователя
         Object.assign(state.currentUser, action.payload);
         
-        // Обновляем localStorage с новыми данными пользователя
         localStorage.setItem('pokedex_user', JSON.stringify(state.currentUser));
       }
     },
@@ -73,7 +71,6 @@ export const userSlice = createSlice({
         if (!existingPokemon) {
           state.currentUser.pokemons.push(action.payload);
           
-          // Обновляем localStorage с новыми данными пользователя
           localStorage.setItem('pokedex_user', JSON.stringify(state.currentUser));
         }
       }
@@ -82,7 +79,6 @@ export const userSlice = createSlice({
       state.currentUser = null;
       state.isLoading = false;
       
-      // Очищаем localStorage
       localStorage.removeItem('pokedex_user');
     }
   }

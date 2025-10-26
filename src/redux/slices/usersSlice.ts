@@ -47,7 +47,6 @@ export const usersSlice = createSlice({
       const { userId, pokemon } = action.payload;
       const user = state.users.find(u => u.uid === userId);
       if (user) {
-        // Проверяем, что покемон еще не добавлен
         const existingPokemon = user.pokemons.find(p => p.id === pokemon.id);
         if (!existingPokemon) {
           user.pokemons.push(pokemon);

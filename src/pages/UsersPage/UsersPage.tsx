@@ -11,12 +11,18 @@ export const UsersPage = () => {
   const currentUser = useAppSelector(selectCurrentUser);
 
   useEffect(() => {
-    // Загружаем демо-данные пользователей
     const demoUsers = getDemoUsers();
     
-    // Добавляем текущего пользователя в список, если он есть
     if (currentUser) {
-      const allUsers = [currentUser, ...demoUsers];
+      const convertedUser = {
+        uid: currentUser.id,
+        displayName: currentUser.name,
+        email: currentUser.email,
+        phoneNumber: currentUser.phoneNumber || null,
+        photoURL: currentUser.photoURL || null,
+        pokemons: currentUser.pokemons
+      };
+      const allUsers = [convertedUser, ...demoUsers];
       dispatch(setUsers(allUsers));
     } else {
       dispatch(setUsers(demoUsers));
@@ -36,9 +42,9 @@ export const UsersPage = () => {
     <div className='page'>
       <h1 className={styles.title}>Пользователи</h1>
       <div className={styles.users}>
-            {users.map((user: any) => (
+            {users.map((user: any, index: number) => (
               <UserCard 
-                key={user.id} 
+                key={user.id || `user-${index}`} 
                 user={user}
               />
             ))}

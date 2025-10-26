@@ -4,7 +4,6 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
-// Временная конфигурация для демо
 const firebaseConfig = {
   apiKey: "demo-api-key",
   authDomain: "demo-project.firebaseapp.com",
@@ -15,7 +14,6 @@ const firebaseConfig = {
   measurementId: "G-XXXXXXXXXX"
 };
 
-// Попытка загрузить конфигурацию из переменных окружения
 try {
   if (import.meta.env.VITE_FIREBASE_CONFIG) {
     const envConfig = JSON.parse(import.meta.env.VITE_FIREBASE_CONFIG);
@@ -25,12 +23,14 @@ try {
   console.warn('Firebase config not found in environment variables, using demo config');
 }
 
+const isDemoMode = import.meta.env.VITE_FIREBASE_CONFIG === undefined;
+
 export const app = initializeApp(firebaseConfig);
-// Отключаем analytics в демо-режиме
 export const analytics = null;
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-export const storage = getStorage(app);
+
+export const auth = isDemoMode ? null : getAuth(app);
+export const googleProvider = isDemoMode ? null : new GoogleAuthProvider();
+export const storage = isDemoMode ? null : getStorage(app);
 
 export type Collection = 'pokemons' | 'users';
-export const database = getFirestore(app);
+export const database = isDemoMode ? null : getFirestore(app);

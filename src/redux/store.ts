@@ -1,26 +1,39 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { persistStore, persistReducer } from 'redux-persist';
+import { persistStore, persistReducer, PersistConfig } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
-import authReducer from './slices/authSlice';
-import userReducer from './slices/userSlice';
-import userPokemonsReducer from './slices/userPokemonsSlice';
-import themeReducer from './slices/themeSlice';
-import usersReducer from './slices/usersSlice';
-import paginationReducer from './slices/paginationSlice';
+import authReducer, { AuthState } from './slices/authSlice';
+import userReducer, { UserState } from './slices/userSlice';
+import userPokemonsReducer, { UserPokemonsState } from './slices/userPokemonsSlice';
+import themeReducer, { ThemeState } from './slices/themeSlice';
+import usersReducer, { UsersState } from './slices/usersSlice';
+import paginationReducer, { PaginationState } from './slices/paginationSlice';
 
-const persistConfig = {
+export interface RootState {
+  auth: AuthState;
+  user: UserState;
+  userPokemons: UserPokemonsState;
+  theme: ThemeState;
+  users: UsersState;
+  pagination: PaginationState;
+}
+
+const persistConfig: PersistConfig<RootState> = {
   key: 'root',
   storage,
-  whitelist: ['auth', 'user', 'theme'] 
+  whitelist: ['auth', 'user', 'theme'] as (keyof RootState)[]
 };
 
-export const store = configureStore({
+const persistedAuthReducer = persistReducer(persistConfig, authReducer);
+const persistedUserReducer = persistReducer(persistConfig, userReducer);
+const persistedThemeReducer = persistReducer(persistConfig, themeReducer);
+
+export const store = configureStore<RootState>({
   reducer: {
-    auth: persistReducer(persistConfig, authReducer),
-    user: persistReducer(persistConfig, userReducer),
+    auth: persistedAuthReducer,
+    user: persistedUserReducer,
     userPokemons: userPokemonsReducer,
-    theme: persistReducer(persistConfig, themeReducer),
+    theme: persistedThemeReducer,
     users: usersReducer,
     pagination: paginationReducer
   },
@@ -32,8 +45,6 @@ export const store = configureStore({
     })
 });
 
-
 export const persistor = persistStore(store);
 
-export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

@@ -17,12 +17,9 @@ export const MobileMenu = () => {
   const logoutMutation = useLogoutMutation();
   const [isActive, setIsActive] = React.useState(false);
 
-  // Добавляем отладочную информацию
   React.useEffect(() => {
     console.log('MobileMenu user:', user);
   }, [user]);
-
-  // Убираем ранний return - показываем меню всегда
 
   return (
     <div className={styles.mobile_header_container}>

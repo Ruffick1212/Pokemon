@@ -5,7 +5,6 @@ export interface AuthState {
   isLoading: boolean;
 }
 
-// Функция для получения сохраненного состояния аутентификации
 const getInitialAuthState = (): AuthState => {
   try {
     const savedLoginStatus = localStorage.getItem('pokedex_isLoginIn');
@@ -31,7 +30,6 @@ export const authSlice = createSlice({
     setAuthenticated: (state, action: PayloadAction<boolean>) => {
       state.isAuthenticated = action.payload;
       
-      // Обновляем localStorage
       if (action.payload) {
         localStorage.setItem('pokedex_isLoginIn', 'true');
       } else {
@@ -45,7 +43,6 @@ export const authSlice = createSlice({
       state.isAuthenticated = false;
       state.isLoading = false;
       
-      // Очищаем localStorage
       localStorage.removeItem('pokedex_isLoginIn');
     }
   }

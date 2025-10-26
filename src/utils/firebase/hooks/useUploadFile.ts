@@ -13,6 +13,21 @@ import { usePromise } from '@utils/hooks';
 import { storage } from '../instance';
 
 export const useUploadFile = (fileName: string) => {
+  if (!storage) {
+    return {
+      uploadFile: async () => {
+        console.log('Demo mode: Simulating file upload for', fileName);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        return { url: 'demo-url', metadata: {}, ref: null };
+      },
+      progresspercent: 0,
+      snapshot: undefined,
+      isUploading: false,
+      error: null,
+      isError: false
+    };
+  }
+
   const storageRef = ref(storage, fileName);
   const { isLoading, setIsLoading, isError, setError, error } = usePromise<UploadResult>();
 

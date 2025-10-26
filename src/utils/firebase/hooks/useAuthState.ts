@@ -10,7 +10,6 @@ export const useAuthState = () => {
   const { isLoading, setIsLoading, isError, setError, error, setData, data } = usePromise<User>();
 
   React.useEffect(() => {
-    // Демо-режим: симулируем отсутствие пользователя
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 100);

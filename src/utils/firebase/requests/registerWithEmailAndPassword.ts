@@ -8,7 +8,6 @@ export const registerWithEmailAndPassword = async (
   user: User & { email: string },
   password: string
 ) => {
-  // Демо-режим: симулируем успешную регистрацию
   console.log('Demo mode: Email registration simulation', { email: user.email });
   
   return {
